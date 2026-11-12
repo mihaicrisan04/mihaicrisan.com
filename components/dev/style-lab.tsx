@@ -59,7 +59,7 @@ const PALETTES: Record<string, Palette> = {
 
 const DEFAULT_STATE: LabState = {
   ...PALETTES.current,
-  font: "geist-mono",
+  font: "site",
   size: 16,
 };
 
@@ -70,7 +70,8 @@ interface Font {
 }
 
 const FONTS: Record<string, Font> = {
-  "geist-mono": { label: "Geist Mono" },
+  site: { label: "Intern (site)" },
+  mono: { label: "Geist Mono", family: "var(--font-geist-mono)" },
   geist: { label: "Geist", family: '"Geist"', google: "Geist:wght@400;500" },
   inter: {
     label: "Inter",
@@ -151,7 +152,7 @@ function themeVars(theme: ThemeName, t: Tokens) {
 }
 
 function buildCss(state: LabState) {
-  const font = FONTS[state.font];
+  const font = FONTS[state.font] ?? FONTS.site;
   const parts = [
     `:root:not(.dark) {\n${themeVars("light", state.light)}\n}`,
     `:root.dark {\n${themeVars("dark", state.dark)}\n}`,
@@ -289,7 +290,7 @@ export function StyleLab() {
 
   const css = buildCss(state);
   useStyleTag("style-lab", css);
-  useGoogleFont(FONTS[state.font].google);
+  useGoogleFont(FONTS[state.font]?.google);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: re-measure whenever the injected css or theme changes
   useEffect(() => {

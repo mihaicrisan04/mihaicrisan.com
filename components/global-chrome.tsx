@@ -43,40 +43,23 @@ function EmailCopy() {
   );
 }
 
+// One fade across the whole bottom edge so content softens under the footer.
+// The blur only covers the lower part, where the scrim is already dense, so
+// neither starts with a visible line.
 function BottomFade() {
   return (
-    <>
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-32 lg:hidden"
-      >
-        <ProgressiveBlur
-          blurIntensity={1.1}
-          blurLayers={6}
-          className="absolute inset-0"
-          direction="bottom"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
-      </div>
-
-      <div
-        aria-hidden
-        className="pointer-events-none fixed bottom-0 left-0 z-40 hidden h-32 w-[480px] lg:block"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(to right, black 55%, transparent 100%)",
-          maskImage: "linear-gradient(to right, black 55%, transparent 100%)",
-        }}
-      >
-        <ProgressiveBlur
-          blurIntensity={1.1}
-          blurLayers={6}
-          className="absolute inset-0"
-          direction="bottom"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
-      </div>
-    </>
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-36"
+    >
+      <ProgressiveBlur
+        blurIntensity={0.8}
+        blurLayers={6}
+        className="absolute inset-x-0 bottom-0 h-20"
+        direction="bottom"
+      />
+      <div className="absolute inset-0 bottom-scrim" />
+    </div>
   );
 }
 

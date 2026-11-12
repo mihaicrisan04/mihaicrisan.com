@@ -91,11 +91,13 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-geist-mono), "Geist Mono", monospace;
+  --font-sans:
+    var(--font-intern), "Intern", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), "Geist Mono", monospace;
   --font-pixel: var(--font-geist-pixel-square), monospace;
 
   --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -123,15 +125,17 @@
     from {
       opacity: 0;
       transform: translateY(8px);
+      filter: blur(4px);
     }
     to {
       opacity: 1;
       transform: translateY(0);
+      filter: none;
     }
   }
 
   .reveal {
-    animation: reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: reveal 0.5s var(--ease-snappy) both;
     animation-delay: var(--reveal-delay, 0s);
   }
 
@@ -184,26 +188,6 @@
   .link-shimmer:hover,
   .link-shimmer:focus-visible {
     animation: shimmer-sweep 0.65s cubic-bezier(0.34, 0, 0.12, 1);
-  }
-
-  @keyframes wave-up {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-    50% {
-      transform: translate3d(0, -4px, 0);
-    }
-  }
-
-  .link-wave span {
-    display: inline-block;
-  }
-
-  .link-wave:hover span,
-  .link-wave:focus-visible span {
-    animation: wave-up 0.2s ease-out both;
-    animation-delay: calc(var(--i) * 50ms);
   }
 
   @keyframes strike-draw {
@@ -287,6 +271,110 @@
     animation-delay: calc(40ms + var(--i) * 60ms);
   }
 
+  /* home project links: a tilted logo sticker inline with the text. it lands
+     once on load (.sticker-drop), straightens on hover (.sticker) and a
+     preview card comes up out of a light blur (.pop inside a .pop-host,
+     shared with the setup page tooltips) */
+  @keyframes sticker-drop {
+    from {
+      opacity: 0;
+      transform: scale(1.35);
+      filter: blur(4px);
+    }
+    65% {
+      opacity: 1;
+      transform: scale(0.94);
+      filter: blur(0);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+  }
+
+  .link-sticker .sticker-drop {
+    animation: sticker-drop 0.42s var(--ease-snappy) both;
+    animation-delay: var(--drop-delay, 0s);
+  }
+
+  .link-sticker .sticker {
+    transform: rotate(var(--tilt, 0deg));
+    transition: transform 0.26s var(--ease-pop);
+  }
+
+  .pop-host .pop {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 6px) scale(0.96);
+    transform-origin: 50% 100%;
+    filter: blur(4px);
+    transition:
+      opacity 0.12s var(--ease-snappy),
+      transform 0.12s var(--ease-snappy),
+      filter 0.12s var(--ease-snappy),
+      visibility 0s linear 0.12s;
+  }
+
+  .link-sticker:focus-within .sticker {
+    transform: rotate(0deg) scale(1.15);
+  }
+
+  .pop-host:has(:focus-visible) .pop {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0) scale(1);
+    filter: blur(0);
+    transition:
+      opacity 0.2s var(--ease-snappy),
+      transform 0.2s var(--ease-snappy),
+      filter 0.2s var(--ease-snappy),
+      visibility 0s;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .link-sticker:hover .sticker {
+      transform: rotate(0deg) scale(1.15);
+    }
+
+    .pop-host:hover .pop {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0) scale(1);
+      filter: blur(0);
+      transition:
+        opacity 0.2s var(--ease-snappy),
+        transform 0.2s var(--ease-snappy),
+        filter 0.2s var(--ease-snappy),
+        visibility 0s;
+    }
+  }
+
+  /* bottom fade: the scrim follows an eased curve so it has no visible
+     starting edge when content scrolls under it */
+  .bottom-scrim {
+    background: var(--background);
+    mask-image: linear-gradient(
+      to top,
+      rgb(0 0 0 / 1) 0%,
+      rgb(0 0 0 / 0.987) 8.1%,
+      rgb(0 0 0 / 0.951) 15.5%,
+      rgb(0 0 0 / 0.896) 22.5%,
+      rgb(0 0 0 / 0.825) 29%,
+      rgb(0 0 0 / 0.741) 35.3%,
+      rgb(0 0 0 / 0.648) 41.2%,
+      rgb(0 0 0 / 0.55) 47.1%,
+      rgb(0 0 0 / 0.45) 52.9%,
+      rgb(0 0 0 / 0.352) 58.8%,
+      rgb(0 0 0 / 0.259) 64.7%,
+      rgb(0 0 0 / 0.175) 71%,
+      rgb(0 0 0 / 0.104) 77.5%,
+      rgb(0 0 0 / 0.049) 84.5%,
+      rgb(0 0 0 / 0.013) 91.9%,
+      rgb(0 0 0 / 0) 100%
+    );
+  }
+
   .avatar-peek {
     transform: translateY(108%) rotate(-10deg);
     transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
@@ -298,8 +386,20 @@
 
   @media (prefers-reduced-motion: reduce) {
     .reveal,
-    .fade {
+    .fade,
+    .link-sticker .sticker-drop {
       animation: none;
+    }
+
+    .link-sticker .sticker {
+      transition: none;
+    }
+
+    .pop-host .pop,
+    .pop-host:hover .pop,
+    .pop-host:has(:focus-visible) .pop {
+      transform: translate(-50%, 0);
+      filter: none;
     }
   }
 }

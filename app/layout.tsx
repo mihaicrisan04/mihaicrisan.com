@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { GlobalChrome } from "@/components/global-chrome";
+import { intern } from "./fonts";
 import { Providers } from "./providers";
 
 const geistMono = Geist_Mono({
@@ -21,11 +22,12 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      className={`${geistMono.variable} scroll-smooth`}
+      className={`${intern.variable} ${geistMono.variable} motion-safe:scroll-smooth`}
+      data-scroll-behavior="smooth"
       lang="en"
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-background text-foreground antialiased">
+      <body className="min-h-svh bg-background text-foreground antialiased">
         <Providers>
           <main className="relative z-10 min-h-svh">{children}</main>
           <GlobalChrome />
