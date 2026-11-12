@@ -135,3 +135,20 @@ export function getProjectsGroupedByYear(): ProjectYearGroup[] {
     }))
     .sort((a, b) => b.year - a.year);
 }
+
+// One entry per project for the /work index.
+export interface WorkNavItem {
+  slug: string;
+  name: string;
+  year: number;
+}
+
+export function workNavItems(groups: ProjectYearGroup[]): WorkNavItem[] {
+  return groups.flatMap((group) =>
+    group.projects.map((project) => ({
+      slug: project.slug,
+      name: project.name,
+      year: group.year,
+    }))
+  );
+}

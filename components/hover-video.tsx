@@ -7,14 +7,15 @@ interface HoverVideoProps {
   className?: string;
 }
 
-// Plays while the parent element is hovered or focused, rewinds on leave.
+// Plays while the surrounding `group` (the element that drives its
+// group-hover fade) is hovered or focused, rewinds on leave.
 // The only client code on the work pages' critical path.
 export function HoverVideo({ src, className }: HoverVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = ref.current;
-    const parent = video?.parentElement;
+    const parent = video?.closest(".group") ?? video?.parentElement;
     if (!(video && parent)) {
       return;
     }

@@ -41,13 +41,13 @@ route is prerendered at build time, there is no backend or database.
   `.reveal` / `.fade` in `globals.css`), never `motion` `initial={{ opacity: 0 }}`.
 - Hover effects are CSS where possible (`.link-*` classes in `globals.css`,
   `group-hover:` utilities). Only reach for `motion` inside components that
-  are loaded with `next/dynamic` (work rail, promo player, image lightbox).
+  are loaded with `next/dynamic` (promo player, image lightbox).
 - Nothing in the root layout besides `next-themes` and the keyboard shortcuts.
   No providers that open connections or fetch on load.
 - Pass only the fields a client component needs; never the full project body.
-- Fonts: the whole site is Geist Mono (`--font-sans` points at it), loaded via
-  `next/font/google` in the layout; the pixel font is vendored in `app/fonts/`
-  and applied on `/work` only.
+- Fonts: text is Intern (vendored in `app/fonts/`, `--font-sans`), labels and
+  numbers are Geist Mono (`--font-mono`, via `next/font/google`). Both load in
+  the layout.
 - Greys: `text-muted-foreground` at full strength for anything you need to read
   (footer, theme toggle). Opacity modifiers are for decoration only.
 - `components/dev/style-lab.tsx`: dev-only palette/font tuner, loaded from

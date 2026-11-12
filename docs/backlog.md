@@ -51,7 +51,7 @@ Cheapest in time, but keeps a transform quota in the hot path.
 content paints before any JavaScript runs. What remains on the wire is the
 Next App Router runtime itself: roughly 160 KB gzipped of React + router per
 page, hydrating markup that is almost entirely static. Astro would ship ~0 KB
-for the home/setup/blog pages and small islands for the work rail, the promo
+for the home/setup/blog pages and small islands for the work index, the promo
 player and the GitHub hover card.
 
 **Effort L, risk med.** The design is preserved by construction (same Tailwind
