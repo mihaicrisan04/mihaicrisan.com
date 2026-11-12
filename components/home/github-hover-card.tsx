@@ -6,6 +6,8 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
+import { cardShellClass } from "@/components/ui/nested-card";
+import { cn } from "@/lib/utils";
 import { GithubContributionChart } from "./github-contribution-chart";
 
 interface GithubHoverCardProps {
@@ -30,20 +32,17 @@ export function GithubHoverCard({ usernames, children }: GithubHoverCardProps) {
       <HoverCardContent
         align="end"
         alignOffset={8}
-        className="w-auto rounded-xl border border-border/60 bg-popover p-2.5 shadow-lg"
+        className={cn("flex w-auto gap-[3px]", cardShellClass)}
         side="top"
         sideOffset={10}
       >
-        <div className="flex items-stretch gap-2.5">
-          {usernames.map((username, i) => (
-            <div
-              className={i > 0 ? "border-border/50 border-l pl-2.5" : undefined}
-              key={username}
-            >
-              <GithubContributionChart username={username} weeks={weeks} />
-            </div>
-          ))}
-        </div>
+        {usernames.map((username) => (
+          <GithubContributionChart
+            key={username}
+            username={username}
+            weeks={weeks}
+          />
+        ))}
       </HoverCardContent>
     </HoverCard>
   );
