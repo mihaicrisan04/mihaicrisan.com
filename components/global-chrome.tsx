@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ProgressiveBlur } from "@/components/motion-primitives/progressive-blur";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { cn } from "@/lib/utils";
 
 const EMAIL = "crisanmihai2004@gmail.com";
 
@@ -43,22 +44,45 @@ function EmailCopy() {
   );
 }
 
-// One fade across the whole bottom edge so content softens under the footer.
-// The blur only covers the lower part, where the scrim is already dense, so
-// neither starts with a visible line.
-function BottomFade() {
+// Content softens where it meets a screen edge. The blur only covers the outer
+// part, where the scrim is already dense, so neither starts with a visible
+// line. The top one waits until the page has scrolled.
+function EdgeFade({
+  edge,
+  className,
+}: {
+  edge: "top" | "bottom";
+  className?: string;
+}) {
+  const top = edge === "top";
+  const layer = top ? "scroll-reveal" : undefined;
+
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-36"
+      className={cn(
+        "pointer-events-none fixed inset-x-0 z-40",
+        top ? "top-0 h-20" : "bottom-0 h-36",
+        className
+      )}
     >
       <ProgressiveBlur
         blurIntensity={0.8}
         blurLayers={6}
-        className="absolute inset-x-0 bottom-0 h-20"
-        direction="bottom"
+        className={cn(
+          "absolute inset-x-0",
+          top ? "top-0 h-10" : "bottom-0 h-20"
+        )}
+        direction={edge}
+        layerClassName={layer}
       />
-      <div className="absolute inset-0 bottom-scrim" />
+      <div
+        className={cn(
+          "edge-scrim absolute inset-0",
+          top && "-scale-y-100",
+          layer
+        )}
+      />
     </div>
   );
 }
@@ -68,7 +92,13 @@ export function GlobalChrome() {
 
   return (
     <>
-      {pathname !== "/" && <BottomFade />}
+      {pathname !== "/" && (
+        <>
+          <EdgeFade className="hidden lg:block" edge="top" />
+          {/* the bottom one only where the footer sits over the text column */}
+          <EdgeFade className="lg:hidden" edge="bottom" />
+        </>
+      )}
 
       <div
         className="fade pointer-events-none fixed inset-x-6 bottom-6 z-50 flex items-center justify-between font-mono text-xs"

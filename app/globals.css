@@ -349,9 +349,10 @@
     }
   }
 
-  /* bottom fade: the scrim follows an eased curve so it has no visible
-     starting edge when content scrolls under it */
-  .bottom-scrim {
+  /* edge fades: the scrim follows an eased curve so it has no visible
+     starting edge when content scrolls under it. dense at the bottom; flip it
+     for the top edge */
+  .edge-scrim {
     background: var(--background);
     mask-image: linear-gradient(
       to top,
@@ -372,6 +373,26 @@
       rgb(0 0 0 / 0.013) 91.9%,
       rgb(0 0 0 / 0) 100%
     );
+  }
+
+  /* hidden at the top of the page, in over the first 80px of scroll.
+     browsers without scroll-driven animations keep it hidden */
+  @keyframes scroll-reveal {
+    to {
+      opacity: 1;
+    }
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-reveal {
+      animation: scroll-reveal linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80px;
+    }
   }
 
   .avatar-peek {
