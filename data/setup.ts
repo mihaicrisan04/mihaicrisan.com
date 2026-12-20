@@ -117,10 +117,10 @@ export const setupGroups: SetupGroup[] = [
         href: "https://paper.design",
       },
       {
-        name: "dia",
-        icon: "/setup/dia.png",
+        name: "aside",
+        icon: "/setup/aside.png",
         note: "browser",
-        href: "https://www.diabrowser.com",
+        href: "https://aside.com",
       },
       {
         name: "shottr",
